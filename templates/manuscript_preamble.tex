@@ -1,0 +1,104 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[a4paper,top=25.4mm,bottom=25.4mm,left=31.75mm,right=31.75mm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{mathptmx}
+\usepackage{bm}
+\usepackage{booktabs,multirow,array,makecell,longtable,tabularx,etoolbox}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{iftex}
+\usepackage{amssymb,amsfonts}
+
+\captionsetup{font=small,labelfont=bf}
+\AtBeginEnvironment{table}{\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.14}}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{2em}
+\setstretch{1.5}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\renewenvironment{abstract}{\par\noindent\textbf{摘要：}\ignorespaces}{\par}
+
+\ctexset{
+  section={
+    format+ = \raggedright
+  }
+}
+
+\ifPDFTeX
+\makeatletter
+\renewcommand\CJKfamilydefault{gbsn}
+\providecommand\songti{\CJKfamily{gbsn}}
+\providecommand\heiti{\CJKfamily{gbsn}}
+\providecommand\kaishu{\CJKfamily{gbsn}}
+\providecommand\fangsong{\CJKfamily{gbsn}}
+\makeatother
+\else
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\defaultCJKfontfeatures{AutoFakeSlant=0.2}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[AutoFakeBold=2]{SimSun}
+  \setCJKsansfont[AutoFakeBold=2]{SimSun}
+  \setCJKmonofont[AutoFakeBold=2]{SimSun}
+}{
+  \IfFontExistsTF{Noto Serif CJK SC}{
+    \setCJKmainfont{Noto Serif CJK SC}
+    \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{}
+    \IfFontExistsTF{Noto Sans Mono CJK SC}{\setCJKmonofont{Noto Sans Mono CJK SC}}{}
+  }{
+    \IfFontExistsTF{Source Han Serif SC}{
+      \setCJKmainfont{Source Han Serif SC}
+      \IfFontExistsTF{Source Han Sans SC}{\setCJKsansfont{Source Han Sans SC}}{}
+    }{
+      \IfFontExistsTF{FandolSong-Regular}{
+        \setCJKmainfont[ItalicFont=FandolKai-Regular]{FandolSong-Regular}
+        \IfFontExistsTF{FandolHei-Regular}{\setCJKsansfont{FandolHei-Regular}}{}
+        \IfFontExistsTF{FandolFang-Regular}{\setCJKmonofont{FandolFang-Regular}}{}
+      }{
+        \IfFontExistsTF{FandolSong}{
+          \setCJKmainfont{FandolSong}
+          \IfFontExistsTF{FandolHei}{\setCJKsansfont{FandolHei}}{}
+        }{
+          \IfFontExistsTF{AR PL SungtiL GB}{
+            \setCJKmainfont{AR PL SungtiL GB}
+            \IfFontExistsTF{AR PL KaitiM GB}{\setCJKsansfont{AR PL KaitiM GB}}{}
+          }{
+            \PackageError{cn_manuscript_format}{No available CJK font found}{Please install one of: SimSun, Noto CJK, Source Han, Fandol, or AR PL fonts}
+          }
+        }
+      }
+    }
+  }
+}
+\fi
+
+\newcommand{\RR}{\mathbb{R}}
+\ifPDFTeX
+  \newcommand{\mc}[1]{\mathcal{#1}}
+\else
+  \newfontface\EuclidMathOne[Path=C:/Windows/Fonts/]{eumat1.ttf}
+  \expandafter\def\csname eumat@A\endcsname{\XeTeXglyph25}
+  \expandafter\def\csname eumat@B\endcsname{\XeTeXglyph26}
+  \expandafter\def\csname eumat@F\endcsname{\XeTeXglyph30}
+  \expandafter\def\csname eumat@I\endcsname{\XeTeXglyph33}
+  \expandafter\def\csname eumat@L\endcsname{\XeTeXglyph36}
+  \expandafter\def\csname eumat@M\endcsname{\XeTeXglyph37}
+  \expandafter\def\csname eumat@N\endcsname{\XeTeXglyph38}
+  \expandafter\def\csname eumat@O\endcsname{\XeTeXglyph39}
+  \expandafter\def\csname eumat@R\endcsname{\XeTeXglyph42}
+  \expandafter\def\csname eumat@U\endcsname{\XeTeXglyph45}
+  \expandafter\def\csname eumat@X\endcsname{\XeTeXglyph48}
+  \newcommand{\mc}[1]{\text{\EuclidMathOne\csname eumat@#1\endcsname}}
+\fi
+\newcommand{\mb}[1]{\mathbf{#1}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+

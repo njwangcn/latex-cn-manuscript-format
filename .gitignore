@@ -1,0 +1,13 @@
+*.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+build/
+*.skill
+*.zip
+assets/fonts/*.ttf
+assets/fonts/*.otf
+
